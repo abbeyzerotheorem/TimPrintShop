@@ -1,0 +1,58 @@
+{
+  "name": "tim-print-shop",
+  "productName": "Tim Print Shop",
+  "version": "1.0.1",
+  "description": "Local-first invoicing and quotation desktop app",
+  "main": "main.js",
+  "author": "Tim Print Shop",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "test": "node tests/smoke.test.js"
+  },
+  "dependencies": {
+    "lottie-web": "^5.12.2"
+  },
+  "devDependencies": {
+    "electron": "^26.6.10",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.timprintshop.studio",
+    "afterPack": "./after-pack.js",
+    "win": {
+      "sign": "./sign.js",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "include": "build/installer.nsh",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "logo.png"
+    ],
+    "publish": null
+  },
+  "allowScripts": {
+    "electron@26.6.10": true
+  }
+}

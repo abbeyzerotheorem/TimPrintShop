@@ -1,0 +1,36 @@
+{
+  "appId": "com.timprintshop.studio",
+  "afterPack": "./after-pack.js",
+  "win": {
+    "sign": "./sign.js",
+    "signAndEditExecutable": false,
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64",
+          "ia32"
+        ]
+      }
+    ],
+    "icon": "icon.ico"
+  },
+  "nsis": {
+    "include": "build/installer.nsh",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "deleteAppDataOnUninstall": false
+  },
+  "files": [
+    "index.html",
+    "main.js",
+    "preload.js",
+    "logo.png"
+  ],
+  "publish": null,
+  "electronVersion": "22.3.27",
+  "directories": {
+    "output": "dist-win7"
+  }
+}

@@ -1,0 +1,1 @@
+﻿$client = New-Object System.Net.WebClient; $client.DownloadFile("https://github.com/electron/electron/releases/download/v26.6.10/electron-v26.6.10-win32-x64.zip", "electron-v26.zip"); Write-Output "DONE"
